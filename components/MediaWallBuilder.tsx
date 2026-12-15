@@ -21,7 +21,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 const defaultOptionIds: BuilderOptionId[] = ["soundbar"];
 const trustPoints = [
   "Free 30-minute phone consultation",
-  "Metro-managed installation",
+  "Modern-managed installation",
   "Custom built for your home",
   "Ask about service in your area",
 ];
@@ -103,7 +103,7 @@ export default function MediaWallBuilder() {
         .map(([key, value]) => `${key}: ${value}`)
         .join("\n");
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        `Metro Media Walls exact quote request: ${selectedModel.name}`,
+        `Modern Media Walls exact quote request: ${selectedModel.name}`,
       )}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -257,7 +257,7 @@ export default function MediaWallBuilder() {
 
         <section
           className="builder-trust-panel"
-          aria-label="Why homeowners choose Metro"
+          aria-label="Why homeowners choose Modern Media Walls"
         >
           {trustPoints.map((point) => (
             <span key={point}>{point}</span>

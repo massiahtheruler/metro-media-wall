@@ -47,10 +47,10 @@ export function SiteShell({ children }: ExperienceProps) {
   return (
     <>
       <header className="site-header">
-        <Link href="/home" className="brand-lockup" aria-label="Metro Media Walls home">
+        <Link href="/home" className="brand-lockup" aria-label="Modern Media Walls home">
           <span className="brand-mark">
             <Image
-              src="/metro/logo-transparent.png"
+              src="/modern-media-walls.svg"
               alt=""
               width={84}
               height={56}
@@ -59,7 +59,7 @@ export function SiteShell({ children }: ExperienceProps) {
             />
           </span>
           <span>
-            <strong>Metro</strong>
+            <strong>Modern</strong>
             <small>Media Walls</small>
           </span>
         </Link>
@@ -97,7 +97,7 @@ export function SiteShell({ children }: ExperienceProps) {
       </button>
       {pathname === "/" ? (
         <Link href="/home" className="site-entry-fab">
-          Explore Metro <span aria-hidden="true">→</span>
+          Explore Modern <span aria-hidden="true">→</span>
         </Link>
       ) : null}
       <EstimateModal
@@ -376,7 +376,7 @@ export function EstimateModal({
         .map(([key, value]) => `${key}: ${value}`)
         .join("\n");
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        `Metro Media Walls estimate request: ${activeItem.title}`,
+        `Modern Media Walls estimate request: ${activeItem.title}`,
       )}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -399,7 +399,7 @@ export function EstimateModal({
             x
           </button>
           <div className="monogram-watermark">
-            <Image src="/metro/logo-transparent.png" alt="" fill sizes="220px" />
+            <Image src="/modern-media-walls.svg" alt="" fill sizes="220px" />
           </div>
           <p className="fine-label">Your starting point</p>
           <h2>{activeItem.title}</h2>
@@ -539,7 +539,7 @@ export function ContractorModal({
         .map(([key, value]) => `${key}: ${value}`)
         .join("\n");
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        "Metro installation network signup",
+        "Modern installation network signup",
       )}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -563,7 +563,7 @@ export function ContractorModal({
             x
           </button>
           <div className="monogram-watermark">
-            <Image src="/metro/logo-transparent.png" alt="" fill sizes="220px" />
+            <Image src="/modern-media-walls.svg" alt="" fill sizes="220px" />
           </div>
           <p className="fine-label">{contractorProgram.eyebrow}</p>
           <h2>{contractorProgram.heading}</h2>
@@ -692,7 +692,7 @@ export function InvestorModal({
         .map(([key, value]) => `${key}: ${value}`)
         .join("\n");
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        "Metro developer and investor inquiry",
+        "Modern developer and investor inquiry",
       )}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -718,7 +718,7 @@ export function InvestorModal({
           <p className="fine-label">Development partnerships</p>
           <h2>Plan media walls for your properties.</h2>
           <p>
-            From a single renovation to multiple units, Metro helps you choose
+            From a single renovation to multiple units, Modern helps you choose
             models, define finish packages, and coordinate installation
             around your project.
           </p>
@@ -817,7 +817,7 @@ function Footer({ onEstimate }: { onEstimate: () => void }) {
       <button type="button" className="footer-crest" onClick={scrollHome} aria-label="Scroll to top">
         <span className="footer-crest__arrow" aria-hidden="true" />
         <Image
-          src="/metro/logo-transparent.png"
+          src="/modern-media-walls.svg"
           alt=""
           width={108}
           height={72}

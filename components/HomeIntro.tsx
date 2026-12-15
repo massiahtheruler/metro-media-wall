@@ -32,7 +32,7 @@ export default function HomeIntro({ models }: { models: IntroModel[] }) {
     <>
       <section className="metro-intro" aria-labelledby="intro-heading">
         <div className="metro-intro__heading">
-          <div><p className="fine-label">Metro Media Walls · Custom media walls & built-ins</p>
+          <div><p className="fine-label">Modern Media Walls · Custom media walls & built-ins</p>
             <h1 id="intro-heading">Make room for<br /><em>better design.</em></h1>
           </div>
           <div className="metro-intro__copy">

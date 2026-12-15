@@ -16,7 +16,7 @@ test("buildBuilderEstimateLines returns base, selected upgrades, and total", () 
   const lines = buildBuilderEstimateLines(model, ["soundbar", "ledLighting"]);
 
   assert.deepEqual(lines, [
-    { label: "Metro Summit base wall", amount: 4000, kind: "base" },
+    { label: "Modern Summit base wall", amount: 4000, kind: "base" },
     { label: "Soundbar niche", amount: 350, kind: "upgrade" },
     { label: "LED lighting", amount: 450, kind: "upgrade" },
     { label: "Estimated starting price", amount: 4800, kind: "total" },

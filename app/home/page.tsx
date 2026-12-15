@@ -11,7 +11,7 @@ export default function Home() {
         <div className="hero__spotlight" />
         <div className="hero__copy">
           <Image
-            src="/metro/logo-transparent.png"
+            src="/modern-media-walls.svg"
             alt=""
             width={98}
             height={65}
@@ -37,7 +37,7 @@ export default function Home() {
         <div className="hero__image">
           <Image
             src="/great-wall/editorial/showroom-row.png"
-            alt="A Metro showroom row of fireplace wall options"
+            alt="A Modern Media Walls showroom row of fireplace wall options"
             fill
             sizes="(min-width: 900px) 58vw, 100vw"
             priority
@@ -61,7 +61,7 @@ export default function Home() {
         <div className="discovery-band__media">
           <Image
             src="/great-wall/editorial/showroom-portrait.jpeg"
-            alt="Metro showroom fireplace installation"
+            alt="Modern Media Walls showroom fireplace installation"
             fill
             sizes="(min-width: 900px) 42vw, 100vw"
             priority
@@ -123,7 +123,7 @@ export default function Home() {
           <p className="fine-label">Developers &amp; real estate investors</p>
           <h2>A finished focal point for your next property.</h2>
           <p>
-            Give buyers and renters a room they can picture living in. Metro
+            Give buyers and renters a room they can picture living in. Modern
             helps you plan media walls, choose finishes, and coordinate
             installation for one property or multiple units.
           </p>
@@ -181,7 +181,7 @@ export default function Home() {
         <div className="network-card network-card--phone">
           <Image
             src="/great-wall/editorial/litty-social-phone.png"
-            alt="Metro social phone mockup"
+            alt="Modern Media Walls social phone mockup"
             fill
             sizes="380px"
             loading="eager"
@@ -191,7 +191,7 @@ export default function Home() {
 
       <RevealSection className="section-shell final-cta" delay={180}>
         <Image
-          src="/metro/logo-transparent.png"
+          src="/modern-media-walls.svg"
           alt=""
           width={180}
           height={101}

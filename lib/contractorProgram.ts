@@ -1,6 +1,6 @@
 export const contractorProgram = {
   eyebrow: "Contractor network",
-  heading: "Join the Metro installation network",
+  heading: "Join the Modern installation network",
   summary:
     "We’re looking for skilled crews who deliver careful finishes, communicate clearly, and take care of the customer’s home.",
   discounts: [
@@ -17,5 +17,5 @@ export const contractorProgram = {
   ],
   awards: ["Best in Show", "Most Installed", "Highest Rated", "Cleanest Finish"],
   closing:
-    "Tell us where you work. Approved partners receive program pricing and access to upcoming Metro installation opportunities.",
+    "Tell us where you work. Approved partners receive program pricing and access to upcoming Modern installation opportunities.",
 };

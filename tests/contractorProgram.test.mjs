@@ -6,7 +6,7 @@ const jiti = createJiti(import.meta.url);
 const { contractorProgram } = jiti("../lib/contractorProgram.ts");
 
 test("contractorProgram explains the partner value clearly", () => {
-  assert.equal(contractorProgram.heading, "Join the Metro installation network");
+  assert.equal(contractorProgram.heading, "Join the Modern installation network");
   assert.ok(contractorProgram.benefits.includes("First look at new unit offers"));
   assert.ok(contractorProgram.benefits.includes("Qualified leads sent directly to you"));
 });

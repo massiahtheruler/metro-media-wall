@@ -15,9 +15,9 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Metro Media Walls | Custom Media Walls & Built-Ins",
+  title: "Modern Media Walls | Custom Media Walls & Built-Ins",
   description:
-    "Explore custom media walls, electric fireplaces, and built-ins. Compare models, plan your estimate, or book a consultation with Metro Media Walls.",
+    "Explore custom media walls, electric fireplaces, and built-ins. Compare models, plan your estimate, or book a consultation with Modern Media Walls.",
 };
 
 export default function RootLayout({
