@@ -46,7 +46,7 @@ export type BuilderProofProject = {
 export const builderModels: BuilderModel[] = [
   {
     id: "bp1",
-    name: "Modern Apex",
+    name: "Metro Apex",
     description: "A simple media wall with TV mount preparation and a centered fireplace opening.",
     basePrice: 3500,
     widthInches: 96,
@@ -57,7 +57,7 @@ export const builderModels: BuilderModel[] = [
   },
   {
     id: "bp2",
-    name: "Modern Summit",
+    name: "Metro Summit",
     description: "A taller fireplace wall for rooms with higher ceilings.",
     basePrice: 4000,
     widthInches: 108,
@@ -68,7 +68,7 @@ export const builderModels: BuilderModel[] = [
   },
   {
     id: "bp4",
-    name: "Modern Gallery",
+    name: "Metro Gallery",
     description: "A wider media wall with space for optional shelving and cabinets.",
     basePrice: 5000,
     widthInches: 120,

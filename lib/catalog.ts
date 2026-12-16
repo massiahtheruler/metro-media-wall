@@ -63,7 +63,7 @@ export const addOnLibrary = [
 export const featuredItems: GalleryItem[] = [
   {
     slug: "modern-apex",
-    title: "Modern Apex",
+    title: "Metro Apex",
     category: "media-walls",
     status: "standard",
     label: "Classic media wall",
@@ -72,7 +72,7 @@ export const featuredItems: GalleryItem[] = [
     gallery: ["/great-wall/models/bp1-main.jpg", "/great-wall/models/bp1-mantel.png"],
     summary: "A balanced media wall that brings the TV and fireplace into one simple design.",
     description:
-      "Modern Apex pairs a centered fireplace with a clean TV wall. Choose your height and explore mantel, soundbar, and finish options to suit your room.",
+      "Metro Apex pairs a centered fireplace with a clean TV wall. Choose your height and explore mantel, soundbar, and finish options to suit your room.",
     included: standardIncludes,
     addOns: ["Mantel upgrade +$300", "Soundbar fitting", "Extended height", "Finish consultation"],
     pairings: ["Pure White finish", "Warm gray stone floor", "Low-profile sofa grouping"],
@@ -80,7 +80,7 @@ export const featuredItems: GalleryItem[] = [
   },
   {
     slug: "modern-summit",
-    title: "Modern Summit",
+    title: "Metro Summit",
     category: "media-walls",
     status: "standard",
     label: "Tall fireplace wall",
@@ -89,7 +89,7 @@ export const featuredItems: GalleryItem[] = [
     gallery: ["/great-wall/models/bp2-main.jpg", "/great-wall/models/bp2-mantel.jpg"],
     summary: "A taller fireplace wall that makes the most of rooms with higher ceilings.",
     description:
-      "Modern Summit brings height and definition to the fireplace wall. Add a mantel, soundbar fitting, or side shelving to complete the layout.",
+      "Metro Summit brings height and definition to the fireplace wall. Add a mantel, soundbar fitting, or side shelving to complete the layout.",
     included: standardIncludes,
     addOns: ["Mantel upgrade", "Soundbar fitting", "Side shelving", "Height extension"],
     pairings: ["Large sectional", "Framed television", "Warm white lighting"],
@@ -97,7 +97,7 @@ export const featuredItems: GalleryItem[] = [
   },
   {
     slug: "modern-heritage",
-    title: "Modern Heritage",
+    title: "Metro Heritage",
     category: "media-walls",
     status: "standard",
     label: "Beadboard texture",
@@ -106,7 +106,7 @@ export const featuredItems: GalleryItem[] = [
     gallery: ["/great-wall/models/bp3-beadboard.png", "/great-wall/models/bp3-custom.jpg"],
     summary: "Beadboard texture adds classic detail to a clean media wall layout.",
     description:
-      "Modern Heritage combines beadboard texture with a modern fireplace layout. Customize the paint color, mantel, and shelving details to complement your room.",
+      "Metro Heritage combines beadboard texture with a modern fireplace layout. Customize the paint color, mantel, and shelving details to complement your room.",
     included: standardIncludes,
     addOns: ["Beadboard finish", "Mantel upgrade", "Shelf returns", "Custom paint color"],
     pairings: ["Traditional trim", "Stone accessories", "Soft linen seating"],
@@ -114,7 +114,7 @@ export const featuredItems: GalleryItem[] = [
   },
   {
     slug: "modern-gallery",
-    title: "Modern Gallery",
+    title: "Metro Gallery",
     category: "media-walls",
     status: "standard",
     label: "Shelving and display",
@@ -123,7 +123,7 @@ export const featuredItems: GalleryItem[] = [
     gallery: ["/great-wall/models/bp4-s3.jpg", "/great-wall/models/bp4-s2.jpg"],
     summary: "A substantial media wall with room for shelving, storage, and display.",
     description:
-      "Modern Gallery frames the fireplace with space for display and storage. Explore two- and three-section layouts, side shelving, and lighting options.",
+      "Metro Gallery frames the fireplace with space for display and storage. Explore two- and three-section layouts, side shelving, and lighting options.",
     included: standardIncludes,
     addOns: ["Three-section layout", "Two-section layout", "Side shelving", "Lighting prep"],
     pairings: ["Built-in decor", "Dark wood coffee table", "Warm spotlighting"],
@@ -131,7 +131,7 @@ export const featuredItems: GalleryItem[] = [
   },
   {
     slug: "modern-legacy",
-    title: "Modern Legacy",
+    title: "Metro Legacy",
     category: "media-walls",
     status: "custom",
     label: "Handcrafted example",
@@ -139,14 +139,14 @@ export const featuredItems: GalleryItem[] = [
     image: "/great-wall/models/bp5-main.jpg",
     summary: "A tailored fireplace wall to inspire your own layout and finish choices.",
     description:
-      "Use Modern Legacy as a reference for your custom project. We’ll review the proportions, finishes, and fireplace placement with you to develop a quote.",
+      "Use Metro Legacy as a reference for your custom project. We’ll review the proportions, finishes, and fireplace placement with you to develop a quote.",
     included: ["Custom layout review", "Finish planning", "Fireplace integration", "Installation quoted by scope"],
     addOns: addOnLibrary,
     pairings: ["Stone hearth", "Artwork above fireplace", "Ambient wall lighting"],
   },
   {
     slug: "modern-axis",
-    title: "Modern Axis",
+    title: "Metro Axis",
     category: "media-walls",
     status: "custom",
     label: "Modern mantel-free design",
@@ -154,14 +154,14 @@ export const featuredItems: GalleryItem[] = [
     image: "/great-wall/models/bp6-main.jpg",
     summary: "A modern media wall with a smooth profile and no mantel.",
     description:
-      "Modern Axis keeps the profile simple with minimal trim and no mantel. Explore custom finishes, a floating base, and concealed cable planning.",
+      "Metro Axis keeps the profile simple with minimal trim and no mantel. Explore custom finishes, a floating base, and concealed cable planning.",
     included: ["Modern mantel-free profile", "Fireplace integration", "Custom finish review", "Installation quoted by scope"],
     addOns: ["Soundbar fitting", "Floating base", "Custom wall finish", "Concealed cable planning"],
     pairings: ["Minimal furniture", "Large-format stone", "Warm linear lighting"],
   },
   {
     slug: "modern-haven",
-    title: "Modern Haven",
+    title: "Metro Haven",
     category: "media-walls",
     status: "standard",
     label: "Family room media wall",
@@ -169,14 +169,14 @@ export const featuredItems: GalleryItem[] = [
     image: "/great-wall/models/bp7-main.png",
     summary: "A fireplace media wall with flexible options for a busy family room.",
     description:
-      "Modern Haven brings the fireplace and TV together in a finished feature wall. Add shelving, adjust the width, or choose a paint upgrade to suit your space.",
+      "Metro Haven brings the fireplace and TV together in a finished feature wall. Add shelving, adjust the width, or choose a paint upgrade to suit your space.",
     included: standardIncludes,
     addOns: ["Mantel upgrade", "Shelving", "Extended width", "Premium paint"],
     pairings: ["Family room seating", "Artwork ledge", "Copper-toned accessories"],
   },
   {
     slug: "modern-horizon",
-    title: "Modern Horizon",
+    title: "Metro Horizon",
     category: "media-walls",
     status: "standard",
     label: "Wide media wall",
@@ -185,7 +185,7 @@ export const featuredItems: GalleryItem[] = [
     gallery: ["/great-wall/models/ws2-main.jpg", "/great-wall/models/ws1-gallery.jpg"],
     summary: "A wider media wall for larger living rooms and TV setups.",
     description:
-      "Modern Horizon brings the TV, fireplace, and trim into a wider layout. Explore shelf extensions, finishes, and lighting to complete your media room.",
+      "Metro Horizon brings the TV, fireplace, and trim into a wider layout. Explore shelf extensions, finishes, and lighting to complete your media room.",
     included: standardIncludes,
     addOns: ["Space for a 65–86-inch TV", "Shelf extensions", "Premium finish", "Lighting consultation"],
     pairings: ["Large media room", "Stone coffee table", "Layered warm lighting"],
