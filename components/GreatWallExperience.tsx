@@ -6,7 +6,7 @@ import emailjs from "@emailjs/browser";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   GalleryItem,
@@ -28,6 +28,8 @@ export function SiteShell({ children }: ExperienceProps) {
   const [contractorOpen, setContractorOpen] = useState(false);
   const [investorOpen, setInvestorOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const footerRef = useRef<HTMLElement | null>(null);
+  const [footerOffset, setFooterOffset] = useState(0);
 
   useEffect(() => {
     const openFromHash = () => {
@@ -44,6 +46,37 @@ export function SiteShell({ children }: ExperienceProps) {
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return;
+
+    const updateFooterOffset = () => {
+      const rect = footer.getBoundingClientRect();
+      const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+      setFooterOffset(isInView ? Math.ceil(window.innerHeight - rect.top + 16) : 0);
+    };
+
+    updateFooterOffset();
+    const intersectionObserver = new IntersectionObserver(
+      () => updateFooterOffset(),
+      { threshold: 0 },
+    );
+
+    intersectionObserver.observe(footer);
+    window.addEventListener("scroll", updateFooterOffset, { passive: true });
+    window.addEventListener("resize", updateFooterOffset);
+
+    return () => {
+      intersectionObserver.disconnect();
+      window.removeEventListener("scroll", updateFooterOffset);
+      window.removeEventListener("resize", updateFooterOffset);
+    };
+  }, []);
+
+  const floatingButtonStyle = footerOffset > 0
+    ? { bottom: `${footerOffset}px` }
+    : undefined;
 
   return (
     <>
@@ -89,6 +122,7 @@ export function SiteShell({ children }: ExperienceProps) {
       </header>
       {children}
       <Footer
+        footerRef={footerRef}
         onEstimate={() => setEstimateOpen(true)}
         onContact={() => setContactOpen(true)}
       />
@@ -96,13 +130,14 @@ export function SiteShell({ children }: ExperienceProps) {
         <button
           type="button"
           className="contractor-fab"
+          style={floatingButtonStyle}
           onClick={() => setContractorOpen(true)}
         >
           Contractors
         </button>
       ) : null}
       {pathname === "/" ? (
-        <Link href="/home" className="site-entry-fab">
+        <Link href="/home" className="site-entry-fab" style={floatingButtonStyle}>
           Explore Modern <span aria-hidden="true">→</span>
         </Link>
       ) : null}
@@ -928,7 +963,7 @@ export function ContactModal({
   );
 }
 
-function Footer({ onEstimate, onContact }: { onEstimate: () => void; onContact: () => void }) {
+function Footer({ footerRef, onEstimate, onContact }: { footerRef: React.RefObject<HTMLElement | null>; onEstimate: () => void; onContact: () => void }) {
   const scrollHome = () => {
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -936,7 +971,7 @@ function Footer({ onEstimate, onContact }: { onEstimate: () => void; onContact: 
   };
 
   return (
-    <footer className="site-footer">
+    <footer ref={footerRef} className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__identity">
           <button type="button" className="footer-crest" onClick={scrollHome} aria-label="Scroll to top">
