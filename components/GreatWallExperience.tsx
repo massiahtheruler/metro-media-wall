@@ -950,33 +950,35 @@ function Footer({ onEstimate, onContact }: { onEstimate: () => void; onContact: 
           <span>Call or text · Consultations by appointment</span>
         </div>
         <div className="site-footer__actions">
-          <nav className="footer-links" aria-label="Footer links">
-            <button type="button" className="footer-link" onClick={scrollHome}>
-              <FooterIcon kind="home" />
-              Home
-            </button>
+          <div className="footer-primary-actions">
             <button type="button" className="footer-link" onClick={onContact}>
               <FooterIcon kind="contact" />
               Contact
             </button>
-            <button type="button" className="footer-link footer-social" data-tooltip="Coming soon" aria-label="Instagram — coming soon">
-              <FooterIcon kind="instagram" />
-              Instagram
-              <span className="footer-social__status" aria-hidden="true">Coming soon</span>
-            </button>
-            <button type="button" className="footer-link footer-social" data-tooltip="Coming soon" aria-label="TikTok — coming soon">
-              <FooterIcon kind="tiktok" />
-              TikTok
-              <span className="footer-social__status" aria-hidden="true">Coming soon</span>
-            </button>
             <button className="stone-button footer-estimate-button" onClick={onEstimate}>
               Request an estimate
             </button>
-          </nav>
-          <div className="footer-legal" aria-label="Legal links">
-            <Link href="/privacy">Privacy</Link>
-            <span aria-hidden="true">·</span>
-            <Link href="/terms">Terms</Link>
+          </div>
+          <div className="footer-secondary-row">
+            <nav className="footer-links" aria-label="Footer links">
+            <button type="button" className="footer-link" onClick={scrollHome}>
+              <FooterIcon kind="home" />
+              Home
+            </button>
+            <button type="button" className="footer-link footer-social" aria-label="Instagram — coming soon">
+              <FooterIcon kind="instagram" />
+              Instagram
+            </button>
+            <button type="button" className="footer-link footer-social" aria-label="TikTok — coming soon">
+              <FooterIcon kind="tiktok" />
+              TikTok
+            </button>
+            </nav>
+            <div className="footer-legal" aria-label="Legal links">
+              <Link href="/privacy">Privacy</Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/terms">Terms</Link>
+            </div>
           </div>
         </div>
       </div>
