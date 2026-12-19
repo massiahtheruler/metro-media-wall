@@ -16,7 +16,7 @@ import {
   formatEstimatePrice,
   getBuilderProofProject,
 } from "@/lib/mediaWallBuilder";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { ESTIMATE_EMAIL } from "@/lib/contact";
 
 const defaultOptionIds: BuilderOptionId[] = ["soundbar"];
 const trustPoints = [
@@ -102,7 +102,7 @@ export default function MediaWallBuilder() {
       const body = Array.from(formData.entries())
         .map(([key, value]) => `${key}: ${value}`)
         .join("\n");
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      window.location.href = `mailto:${ESTIMATE_EMAIL}?subject=${encodeURIComponent(
         `Modern Media Walls exact quote request: ${selectedModel.name}`,
       )}&body=${encodeURIComponent(body)}`;
       return;
@@ -300,7 +300,7 @@ export default function MediaWallBuilder() {
             name="selected_model"
             value={selectedModel.name}
           />
-          <input type="hidden" name="to_email" value={CONTACT_EMAIL} />
+          <input type="hidden" name="to_email" value={ESTIMATE_EMAIL} />
           <input
             type="hidden"
             name="selected_options"
@@ -385,7 +385,7 @@ export default function MediaWallBuilder() {
           )}
           {formStatus === "fallback" && (
             <p className="form-note">
-              Your request hasn’t been sent. If an email draft opened, send it from your email app. Otherwise, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with your project details.
+              Your request hasn’t been sent. If an email draft opened, send it from your email app. Otherwise, email <a href={`mailto:${ESTIMATE_EMAIL}`}>{ESTIMATE_EMAIL}</a> with your project details.
             </p>
           )}
         </form>

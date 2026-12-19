@@ -16,7 +16,7 @@ import {
   navItems,
 } from "@/lib/catalog";
 import { contractorProgram } from "@/lib/contractorProgram";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { CONTACT_EMAIL, ESTIMATE_EMAIL, PHONE_DISPLAY, PHONE_NUMBER } from "@/lib/contact";
 
 interface ExperienceProps {
   children: React.ReactNode;
@@ -27,6 +27,7 @@ export function SiteShell({ children }: ExperienceProps) {
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [contractorOpen, setContractorOpen] = useState(false);
   const [investorOpen, setInvestorOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const openFromHash = () => {
@@ -87,7 +88,10 @@ export function SiteShell({ children }: ExperienceProps) {
         </button>
       </header>
       {children}
-      <Footer onEstimate={() => setEstimateOpen(true)} />
+      <Footer
+        onEstimate={() => setEstimateOpen(true)}
+        onContact={() => setContactOpen(true)}
+      />
       <button
         type="button"
         className="contractor-fab"
@@ -111,6 +115,18 @@ export function SiteShell({ children }: ExperienceProps) {
       <InvestorModal
         isOpen={investorOpen}
         onClose={() => setInvestorOpen(false)}
+      />
+      <ContactModal
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
+        onEstimate={() => {
+          setContactOpen(false);
+          setEstimateOpen(true);
+        }}
+        onContractor={() => {
+          setContactOpen(false);
+          setContractorOpen(true);
+        }}
       />
     </>
   );
@@ -375,7 +391,7 @@ export function EstimateModal({
       const body = Array.from(formData.entries())
         .map(([key, value]) => `${key}: ${value}`)
         .join("\n");
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      window.location.href = `mailto:${ESTIMATE_EMAIL}?subject=${encodeURIComponent(
         `Modern Media Walls estimate request: ${activeItem.title}`,
       )}&body=${encodeURIComponent(body)}`;
       return;
@@ -405,7 +421,7 @@ export function EstimateModal({
           <h2>{activeItem.title}</h2>
           <p>{activeItem.summary}</p>
           <input type="hidden" name="selected_model" value={activeItem.title} />
-          <input type="hidden" name="to_email" value={CONTACT_EMAIL} />
+          <input type="hidden" name="to_email" value={ESTIMATE_EMAIL} />
           <input type="hidden" name="selected_range" value={activeItem.price} />
           <input type="hidden" name="selected_addons" value={selectedAddOns.join(", ")} />
           <div className="estimate-total">
@@ -484,7 +500,7 @@ export function EstimateModal({
             {status === "sending" ? "Sending..." : "Send request"}
           </button>
           {status === "sent" && <p className="form-note">Request received. We’ll follow up to discuss your project and next steps.</p>}
-          {status === "fallback" && <p className="form-note">Your request hasn’t been sent. If an email draft opened, send it from your email app. Otherwise, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with your project details.</p>}
+          {status === "fallback" && <p className="form-note">Your request hasn’t been sent. If an email draft opened, send it from your email app. Otherwise, email <a href={`mailto:${ESTIMATE_EMAIL}`}>{ESTIMATE_EMAIL}</a> with your project details.</p>}
         </section>
       </form>
     </div>,
@@ -538,7 +554,7 @@ export function ContractorModal({
       const body = Array.from(formData.entries())
         .map(([key, value]) => `${key}: ${value}`)
         .join("\n");
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      window.location.href = `mailto:${ESTIMATE_EMAIL}?subject=${encodeURIComponent(
         "Modern installation network signup",
       )}&body=${encodeURIComponent(body)}`;
       return;
@@ -599,7 +615,7 @@ export function ContractorModal({
           </div>
           <p className="modal-description">{contractorProgram.closing}</p>
           <input type="hidden" name="signup_type" value="Contractor network" />
-          <input type="hidden" name="to_email" value={CONTACT_EMAIL} />
+          <input type="hidden" name="to_email" value={ESTIMATE_EMAIL} />
           <input
             type="hidden"
             name="contractor_discounts"
@@ -638,7 +654,7 @@ export function ContractorModal({
             {status === "sending" ? "Sending..." : "Apply to join"}
           </button>
           {status === "sent" && <p className="form-note">Application received. We’ll review your service area and contact you if there’s a fit.</p>}
-          {status === "fallback" && <p className="form-note">Your request hasn’t been sent. If an email draft opened, send it from your email app. Otherwise, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with your project details.</p>}
+          {status === "fallback" && <p className="form-note">Your request hasn’t been sent. If an email draft opened, send it from your email app. Otherwise, email <a href={`mailto:${ESTIMATE_EMAIL}`}>{ESTIMATE_EMAIL}</a> with your project details.</p>}
         </section>
       </form>
     </div>,
@@ -691,7 +707,7 @@ export function InvestorModal({
       const body = Array.from(new FormData(form).entries())
         .map(([key, value]) => `${key}: ${value}`)
         .join("\n");
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      window.location.href = `mailto:${ESTIMATE_EMAIL}?subject=${encodeURIComponent(
         "Modern developer and investor inquiry",
       )}&body=${encodeURIComponent(body)}`;
       return;
@@ -742,7 +758,7 @@ export function InvestorModal({
             </button>
           </div>
           <input type="hidden" name="inquiry_type" value="Developer or real estate investor" />
-          <input type="hidden" name="to_email" value={CONTACT_EMAIL} />
+          <input type="hidden" name="to_email" value={ESTIMATE_EMAIL} />
           <div className="form-grid">
             <label>
               Name
@@ -797,7 +813,7 @@ export function InvestorModal({
             {status === "sending" ? "Sending..." : "Request a project call"}
           </button>
           {status === "sent" && <p className="form-note">Inquiry sent. We&apos;ll follow up about the project.</p>}
-          {status === "fallback" && <p className="form-note">Your request hasn’t been sent. If an email draft opened, send it from your email app. Otherwise, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with your project details.</p>}
+          {status === "fallback" && <p className="form-note">Your request hasn’t been sent. If an email draft opened, send it from your email app. Otherwise, email <a href={`mailto:${ESTIMATE_EMAIL}`}>{ESTIMATE_EMAIL}</a> with your project details.</p>}
         </section>
       </form>
     </div>,
@@ -805,7 +821,112 @@ export function InvestorModal({
   );
 }
 
-function Footer({ onEstimate }: { onEstimate: () => void }) {
+export function ContactModal({
+  isOpen,
+  onClose,
+  onEstimate,
+  onContractor,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  onEstimate: () => void;
+  onContractor: () => void;
+}) {
+  const [shouldRender, setShouldRender] = useState(isOpen);
+
+  useEffect(() => {
+    if (isOpen) {
+      // Keep the panel mounted long enough for the stone-panel entrance animation.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setShouldRender(true);
+      return;
+    }
+    const timeout = window.setTimeout(() => setShouldRender(false), 520);
+    return () => window.clearTimeout(timeout);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!shouldRender) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [shouldRender]);
+
+  if (!shouldRender || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div className="modal-stage" role="dialog" aria-modal="true" aria-label="Contact Modern Media Walls">
+      <button className={`modal-scrim ${isOpen ? "is-open" : "is-closing"}`} onClick={onClose} aria-label="Close contact panel" />
+      <div className="modal-book contact-book">
+        <section className={`modal-slab contact-summary ${isOpen ? "stone-left-in" : "stone-left-out"}`}>
+          <button type="button" className="close-button close-button--first-panel" onClick={onClose} aria-label="Close contact panel">x</button>
+          <div className="monogram-watermark">
+            <Image src="/modern-media-walls.svg" alt="" fill sizes="220px" />
+          </div>
+          <p className="fine-label">Direct contact</p>
+          <h2>Let’s make the room work.</h2>
+          <p>
+            Whether you’re planning one finished media wall, a larger property
+            project, or quality installation work, we can start with a clear
+            conversation.
+          </p>
+          <div className="contact-paths" aria-label="Ways to work with Modern Media Walls">
+            <div>
+              <strong>Homeowners</strong>
+              <span>Talk through your room, budget, finishes, and next steps.</span>
+            </div>
+            <div>
+              <strong>Contractor partnerships</strong>
+              <span>Apply for partner pricing, installation opportunities, and recognition.</span>
+            </div>
+            <div>
+              <strong>Developers and investors</strong>
+              <span>Plan a consistent media-wall package for one property or multiple units.</span>
+            </div>
+          </div>
+        </section>
+        <section className={`modal-slab contact-actions-panel ${isOpen ? "stone-right-in" : "stone-right-out"}`}>
+          <div className="modal-head">
+            <div>
+              <p className="fine-label">Choose your next move</p>
+              <h2>Start here.</h2>
+            </div>
+            <button type="button" className="close-button" onClick={onClose} aria-label="Close contact panel">x</button>
+          </div>
+          <p className="modal-description">Use whichever path is easiest. We’ll get the right details in front of the right person.</p>
+          <div className="contact-action-list">
+            <a className="contact-action contact-action--primary" href={`mailto:${ESTIMATE_EMAIL}`}>
+              <span className="fine-label">Email estimates</span>
+              <strong>{ESTIMATE_EMAIL}</strong>
+              <small>Send your room details, inspiration, or project questions.</small>
+            </a>
+            <a className="contact-action" href={`tel:${PHONE_NUMBER}`}>
+              <span className="fine-label">Call or text</span>
+              <strong>{PHONE_DISPLAY}</strong>
+              <small>Best for a quick question or a consultation conversation.</small>
+            </a>
+            <button type="button" className="contact-action contact-action--button" onClick={onEstimate}>
+              <span className="fine-label">Homeowners and design planning</span>
+              <strong>Request an estimate ↗</strong>
+              <small>Choose a model, add options, and share the project with us.</small>
+            </button>
+            <button type="button" className="contact-action contact-action--button" onClick={onContractor}>
+              <span className="fine-label">Installer network</span>
+              <strong>Explore contractor partnerships ↗</strong>
+              <small>Apply to join the network and learn about partner opportunities.</small>
+            </button>
+          </div>
+          <p className="contact-secondary">General email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+        </section>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function Footer({ onEstimate, onContact }: { onEstimate: () => void; onContact: () => void }) {
   const scrollHome = () => {
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -826,6 +947,12 @@ function Footer({ onEstimate }: { onEstimate: () => void }) {
       </button>
       <div className="site-footer__content">
         <p>Custom media walls, fireplaces, and built-ins, with support from design through installation.</p>
+        <div className="site-footer__contact">
+          <span className="fine-label">Call or text</span>
+          <a className="site-footer__phone" href={`tel:${PHONE_NUMBER}`}>{PHONE_DISPLAY}</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <span>Service area and consultations by appointment</span>
+        </div>
         <nav className="footer-links" aria-label="Footer links">
           <button type="button" className="footer-link" onClick={scrollHome}>
             <FooterIcon kind="home" />
@@ -839,10 +966,12 @@ function Footer({ onEstimate }: { onEstimate: () => void }) {
             <FooterIcon kind="facebook" />
             Facebook
           </button>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link">
+          <button type="button" className="footer-link" onClick={onContact}>
             <FooterIcon kind="contact" />
             Contact
-          </a>
+          </button>
+          <Link href="/privacy" className="footer-link">Privacy</Link>
+          <Link href="/terms" className="footer-link">Terms</Link>
         </nav>
       </div>
       <button className="stone-button" onClick={onEstimate}>

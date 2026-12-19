@@ -13,6 +13,8 @@ export default function FireplaceOffer({ compact = false }: FireplaceOfferProps)
       <p>
         Available with the purchase of a media wall and installation. Offer
         applies to eligible fireplace units only; availability varies by model.
+        Valid through December 31, 2026. Cannot be combined with other offers;
+        final eligibility and pricing are confirmed in your written quote.
       </p>
     </aside>
   );

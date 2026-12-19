@@ -4,29 +4,13 @@ import Image from "next/image";
 import FireplaceOffer from "@/components/FireplaceOffer";
 import { bookingOptions } from "@/lib/bookingOptions";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { GalleryItem } from "@/lib/catalog";
 
-const film = "https://timelesscontracting.com/wp-content/uploads/2026/03/InShot_20260228_205837736-1.mp4";
 type IntroModel = Pick<GalleryItem, "slug" | "title" | "label" | "image">;
 
 export default function HomeIntro({ models }: { models: IntroModel[] }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [videoError, setVideoError] = useState(false);
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      if (preference.matches) video.current?.pause();
-      else video.current?.play().catch(() => { /* Native play control remains available. */ });
-    };
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
 
   return (
     <>
@@ -41,17 +25,10 @@ export default function HomeIntro({ models }: { models: IntroModel[] }) {
           </div>
         </div>
         <div className="metro-intro__film">
-          <video ref={video} muted={muted} loop playsInline preload="metadata" poster="/great-wall/editorial/showroom-row.png" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setVideoError(true)} aria-label="Media wall showcase from Timeless Contracting">
-            <source src={film} type="video/mp4" />
-          </video>
+          <Image src="/great-wall/editorial/showroom-row.png" alt="A collection of finished Modern Media Walls fireplace and TV wall designs" fill sizes="(max-width: 900px) 100vw, 92vw" priority />
           <div className="metro-intro__caption"><span className="fine-label">Materials. Lighting. Detail.</span><p>See how it all comes together.</p></div>
-          <div className="metro-intro__controls">
-            <button type="button" disabled={videoError} aria-label={muted ? "Unmute showcase video" : "Mute showcase video"} onClick={() => setMuted(value => !value)}>{muted ? "Sound off" : "Sound on"}</button>
-            <button type="button" disabled={videoError} onClick={() => { if (video.current?.paused) video.current.play().catch(() => setVideoError(true)); else video.current?.pause(); }}>{playing ? "Pause video" : "Play video"}</button>
-          </div>
-          {videoError ? <p className="metro-intro__error" role="status">The video is unavailable. You can still browse our models below.</p> : null}
         </div>
-        <p className="metro-intro__credit">Showcase film: <a href="https://timelesscontracting.com/texas-media-walls/" target="_blank" rel="noreferrer">Timeless Contracting ↗</a></p>
+        <p className="metro-intro__credit">Showcase imagery: Modern Media Walls</p>
       </section>
       <div className="fireplace-offer-wrap">
         <FireplaceOffer />
