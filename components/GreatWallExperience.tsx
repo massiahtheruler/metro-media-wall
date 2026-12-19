@@ -92,13 +92,15 @@ export function SiteShell({ children }: ExperienceProps) {
         onEstimate={() => setEstimateOpen(true)}
         onContact={() => setContactOpen(true)}
       />
-      <button
-        type="button"
-        className="contractor-fab"
-        onClick={() => setContractorOpen(true)}
-      >
-        Contractors
-      </button>
+      {pathname !== "/privacy" && pathname !== "/terms" ? (
+        <button
+          type="button"
+          className="contractor-fab"
+          onClick={() => setContractorOpen(true)}
+        >
+          Contractors
+        </button>
+      ) : null}
       {pathname === "/" ? (
         <Link href="/home" className="site-entry-fab">
           Explore Modern <span aria-hidden="true">→</span>
@@ -941,10 +943,6 @@ function Footer({ onEstimate, onContact }: { onEstimate: () => void; onContact: 
             <span className="footer-crest__arrow" aria-hidden="true" />
             <Image src="/modern-media-walls.svg" alt="" width={72} height={48} />
           </button>
-          <div>
-            <p className="site-footer__title">Modern Media Walls</p>
-            <p>Custom walls, fireplaces, and built-ins from design through installation.</p>
-          </div>
         </div>
         <div className="site-footer__contact">
           <a className="site-footer__phone" href={`tel:${PHONE_NUMBER}`}>{PHONE_DISPLAY}</a>
@@ -961,6 +959,16 @@ function Footer({ onEstimate, onContact }: { onEstimate: () => void; onContact: 
               <FooterIcon kind="contact" />
               Contact
             </button>
+            <button type="button" className="footer-link footer-social" data-tooltip="Coming soon" aria-label="Instagram — coming soon">
+              <FooterIcon kind="instagram" />
+              Instagram
+              <span className="footer-social__status" aria-hidden="true">Coming soon</span>
+            </button>
+            <button type="button" className="footer-link footer-social" data-tooltip="Coming soon" aria-label="TikTok — coming soon">
+              <FooterIcon kind="tiktok" />
+              TikTok
+              <span className="footer-social__status" aria-hidden="true">Coming soon</span>
+            </button>
             <button className="stone-button footer-estimate-button" onClick={onEstimate}>
               Request an estimate
             </button>
@@ -976,7 +984,7 @@ function Footer({ onEstimate, onContact }: { onEstimate: () => void; onContact: 
   );
 }
 
-function FooterIcon({ kind }: { kind: "home" | "instagram" | "facebook" | "contact" }) {
+function FooterIcon({ kind }: { kind: "home" | "instagram" | "facebook" | "tiktok" | "contact" }) {
   if (kind === "home") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1000,6 +1008,15 @@ function FooterIcon({ kind }: { kind: "home" | "instagram" | "facebook" | "conta
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M13.6 19v-6h2.5l.4-2.7h-2.9V8.6c0-.8.3-1.4 1.5-1.4H16V4.8c-.4-.1-1-.2-1.9-.2-2 0-3.4 1.2-3.4 3.6v2.1H8.5V13h2.2v6" />
+      </svg>
+    );
+  }
+
+  if (kind === "tiktok") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14.2 4.5v9.3a3.7 3.7 0 1 1-3-3.6" />
+        <path d="M14.2 4.5c.5 1.9 1.7 3 3.8 3.2" />
       </svg>
     );
   }

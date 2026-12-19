@@ -2097,7 +2097,6 @@ textarea {
 .site-footer__identity .footer-crest { flex: 0 0 auto; }
 .site-footer__identity .footer-crest img { width: 4.5rem; height: auto; }
 .site-footer__title { color: var(--limestone) !important; font-weight: 800; }
-.site-footer__identity p:last-child { max-width: 28rem; font-size: .78rem; }
 .site-footer__contact { display: grid; gap: .2rem; justify-items: start; margin: 0; font-size: .78rem; }
 .site-footer__contact a { color: inherit; }
 .site-footer__contact span { color: rgba(242, 239, 231, 0.58); }
@@ -2162,6 +2161,9 @@ textarea {
 .footer-legal { display: flex; gap: .55rem; justify-content: flex-end; color: rgba(242, 239, 231, 0.52); font-size: .7rem; }
 .footer-legal a { color: inherit; text-decoration: none; }
 .footer-legal a:hover, .footer-legal a:focus-visible { color: var(--limestone); text-decoration: underline; text-underline-offset: 3px; }
+.footer-social { position: relative; }
+.footer-social__status { position: absolute; right: 50%; bottom: calc(100% + .45rem); z-index: 2; border: 1px solid rgba(242, 239, 231, 0.16); border-radius: 999px; background: #17130f; color: #efc49e; padding: .3rem .5rem; font-size: .62rem; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(50%, .25rem); transition: opacity 160ms ease, transform 160ms ease; }
+.footer-social:hover .footer-social__status, .footer-social:focus-visible .footer-social__status { opacity: 1; transform: translate(50%, 0); }
 
 .anchor-target {
   width: 1px;
@@ -2467,7 +2469,6 @@ textarea {
   .site-footer__contact,
   .site-footer__actions { justify-items: center; justify-content: center; text-align: center; }
   .site-footer__identity { flex-direction: column; }
-  .site-footer__identity p:last-child { max-width: 30rem; }
   .site-footer__contact,
   .site-footer__actions { width: 100%; }
   .footer-links { width: 100%; justify-content: center; flex-wrap: wrap; }
