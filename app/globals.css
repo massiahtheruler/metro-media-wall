@@ -2007,11 +2007,9 @@ textarea {
 }
 
 .site-footer {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
+  display: block;
   width: min(1180px, calc(100% - 32px));
-  margin: 5rem auto 1.5rem;
+  margin: 4rem auto 1.5rem;
   border: 1px solid rgba(242, 239, 231, 0.16);
   border-radius: 8px;
   background:
@@ -2019,7 +2017,14 @@ textarea {
     linear-gradient(135deg, #2b2621, #17130f);
   color: var(--limestone);
   box-shadow: var(--shadow-heavy);
-  padding: 1.55rem 1.3rem;
+  padding: 1rem 1.15rem;
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(13rem, .8fr) auto;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .footer-crest {
@@ -2030,7 +2035,7 @@ textarea {
   background: transparent;
   color: inherit;
   cursor: pointer;
-  padding: 0.1rem 0 0;
+  padding: 0;
 }
 
 .footer-crest__arrow {
@@ -2079,24 +2084,30 @@ textarea {
 }
 
 .site-footer__content {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  max-width: 760px;
+  display: contents;
 }
 
 .site-footer p {
   margin: 0;
-  text-align: center;
   color: rgba(242, 239, 231, 0.72);
   line-height: 1.6;
 }
 
+.site-footer__identity { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.site-footer__identity .footer-crest { flex: 0 0 auto; }
+.site-footer__identity .footer-crest img { width: 4.5rem; height: auto; }
+.site-footer__title { color: var(--limestone) !important; font-weight: 800; }
+.site-footer__identity p:last-child { max-width: 28rem; font-size: .78rem; }
+.site-footer__contact { display: grid; gap: .2rem; justify-items: start; margin: 0; font-size: .78rem; }
+.site-footer__contact a { color: inherit; }
+.site-footer__contact span { color: rgba(242, 239, 231, 0.58); }
+.site-footer__phone { font-size: 1.08rem; font-weight: 800; letter-spacing: .02em; }
+.site-footer__actions { display: grid; justify-items: end; gap: .45rem; }
+
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .footer-link {
@@ -2113,7 +2124,7 @@ textarea {
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 12px 20px rgba(12, 10, 8, 0.18);
   cursor: pointer;
-  padding: 0.72rem 0.98rem;
+  padding: 0.52rem 0.72rem;
   transition:
     transform 190ms ease,
     box-shadow 190ms ease,
@@ -2146,6 +2157,11 @@ textarea {
 .footer-link:active {
   transform: translateY(1px) scale(0.986);
 }
+
+.footer-estimate-button { min-height: 2.45rem; padding: .55rem .8rem; font-size: .78rem; }
+.footer-legal { display: flex; gap: .55rem; justify-content: flex-end; color: rgba(242, 239, 231, 0.52); font-size: .7rem; }
+.footer-legal a { color: inherit; text-decoration: none; }
+.footer-legal a:hover, .footer-legal a:focus-visible { color: var(--limestone); text-decoration: underline; text-underline-offset: 3px; }
 
 .anchor-target {
   width: 1px;
@@ -2446,15 +2462,21 @@ textarea {
     width: fit-content;
   }
 
-  .footer-links {
-    width: 100%;
-  }
-
+  .site-footer__inner { grid-template-columns: 1fr; gap: .85rem; }
+  .site-footer__identity,
+  .site-footer__contact,
+  .site-footer__actions { justify-items: center; justify-content: center; text-align: center; }
+  .site-footer__identity { flex-direction: column; }
+  .site-footer__identity p:last-child { max-width: 30rem; }
+  .site-footer__contact,
+  .site-footer__actions { width: 100%; }
+  .footer-links { width: 100%; justify-content: center; flex-wrap: wrap; }
   .footer-link,
-  .site-footer .stone-button {
+  .site-footer .footer-estimate-button {
     width: 100%;
     justify-content: center;
   }
+  .footer-legal { justify-content: center; }
 
   .contractor-fab {
     right: 0.8rem;
@@ -2502,10 +2524,9 @@ textarea {
 .metro-intro__film { position: relative; height: clamp(24rem, 47vw, 42rem); border-radius: 8px; overflow: hidden; background: var(--stone-900); box-shadow: var(--shadow-close); }
 .metro-intro__film video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .metro-intro__film > img { object-fit: cover; }
-.site-footer__contact { display: grid; gap: .35rem; margin: 1rem 0; font-size: .82rem; }
+.site-footer__contact { display: grid; gap: .2rem; margin: 0; font-size: .78rem; }
 .site-footer__contact a { color: inherit; }
-.site-footer__contact .fine-label { margin: 0; color: #efc49e; }
-.site-footer__phone { font-size: 1.25rem; font-weight: 800; letter-spacing: .02em; }
+.site-footer__phone { font-size: 1.08rem; font-weight: 800; letter-spacing: .02em; }
 .legal-page { max-width: 50rem; }
 .legal-page h1 { margin: .5rem 0 1rem; }
 .legal-page h2 { margin-top: 2rem; }

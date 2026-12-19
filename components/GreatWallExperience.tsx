@@ -935,48 +935,43 @@ function Footer({ onEstimate, onContact }: { onEstimate: () => void; onContact: 
 
   return (
     <footer className="site-footer">
-      <button type="button" className="footer-crest" onClick={scrollHome} aria-label="Scroll to top">
-        <span className="footer-crest__arrow" aria-hidden="true" />
-        <Image
-          src="/modern-media-walls.svg"
-          alt=""
-          width={108}
-          height={72}
-          style={{ width: "6.75rem", height: "auto" }}
-        />
-      </button>
-      <div className="site-footer__content">
-        <p>Custom media walls, fireplaces, and built-ins, with support from design through installation.</p>
+      <div className="site-footer__inner">
+        <div className="site-footer__identity">
+          <button type="button" className="footer-crest" onClick={scrollHome} aria-label="Scroll to top">
+            <span className="footer-crest__arrow" aria-hidden="true" />
+            <Image src="/modern-media-walls.svg" alt="" width={72} height={48} />
+          </button>
+          <div>
+            <p className="site-footer__title">Modern Media Walls</p>
+            <p>Custom walls, fireplaces, and built-ins from design through installation.</p>
+          </div>
+        </div>
         <div className="site-footer__contact">
-          <span className="fine-label">Call or text</span>
           <a className="site-footer__phone" href={`tel:${PHONE_NUMBER}`}>{PHONE_DISPLAY}</a>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          <span>Service area and consultations by appointment</span>
+          <span>Call or text · Consultations by appointment</span>
         </div>
-        <nav className="footer-links" aria-label="Footer links">
-          <button type="button" className="footer-link" onClick={scrollHome}>
-            <FooterIcon kind="home" />
-            Home
-          </button>
-          <button type="button" className="footer-link">
-            <FooterIcon kind="instagram" />
-            Instagram
-          </button>
-          <button type="button" className="footer-link">
-            <FooterIcon kind="facebook" />
-            Facebook
-          </button>
-          <button type="button" className="footer-link" onClick={onContact}>
-            <FooterIcon kind="contact" />
-            Contact
-          </button>
-          <Link href="/privacy" className="footer-link">Privacy</Link>
-          <Link href="/terms" className="footer-link">Terms</Link>
-        </nav>
+        <div className="site-footer__actions">
+          <nav className="footer-links" aria-label="Footer links">
+            <button type="button" className="footer-link" onClick={scrollHome}>
+              <FooterIcon kind="home" />
+              Home
+            </button>
+            <button type="button" className="footer-link" onClick={onContact}>
+              <FooterIcon kind="contact" />
+              Contact
+            </button>
+            <button className="stone-button footer-estimate-button" onClick={onEstimate}>
+              Request an estimate
+            </button>
+          </nav>
+          <div className="footer-legal" aria-label="Legal links">
+            <Link href="/privacy">Privacy</Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/terms">Terms</Link>
+          </div>
+        </div>
       </div>
-      <button className="stone-button" onClick={onEstimate}>
-        Request an estimate
-      </button>
     </footer>
   );
 }
