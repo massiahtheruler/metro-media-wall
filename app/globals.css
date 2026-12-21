@@ -2583,6 +2583,7 @@ textarea {
 .metro-showcase__tools { display: flex; align-items: center; gap: 1rem; font-size: .75rem; color: #514a40; }
 .metro-showcase__tools button { padding: .7rem 1rem; min-height: 44px; border: 1px solid var(--stone-500); border-radius: 999px; color: var(--ink); background: #e6e2d899; white-space: nowrap; }
 .metro-showcase__viewport { overflow-x: auto; scrollbar-width: thin; }
+.metro-showcase__mobile-controls { display: none; }
 .metro-showcase__track { display: flex; width: max-content; animation: metro-catalog-drift 70s linear infinite; }
 .metro-showcase__group { display: flex; gap: 20px; padding-right: 20px; }
 .metro-showcase__card { display: block; flex: 0 0 340px; width: 340px; border: 1px solid #514a402b; border-radius: 8px; overflow: hidden; background: #e6e2d8; }
@@ -2611,8 +2612,16 @@ textarea {
   .metro-intro__controls { left: 1.2rem; right: auto; bottom: 1.2rem; }
   .metro-showcase__heading { width: calc(100% - 24px); }
   .metro-showcase__tools { flex-wrap: wrap; }
-  .metro-showcase__card { flex-basis: 78vw; width: 78vw; }
-  .metro-showcase__image { height: 78vw; }
+  .metro-showcase__card { flex-basis: calc((100vw - 44px) / 2); width: calc((100vw - 44px) / 2); scroll-snap-align: start; }
+  .metro-showcase__image { height: calc((100vw - 44px) / 2); }
+  .metro-showcase__viewport { scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .metro-showcase__viewport .metro-showcase__track { animation: none; }
+  .metro-showcase__group[aria-hidden="true"] { display: none; }
+  .metro-showcase__mobile-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: .9rem auto 0; }
+  .metro-showcase__arrow { display: inline-grid; place-items: center; width: 2.35rem; height: 2.35rem; border: 1px solid #514a4055; border-radius: 999px; background: #e6e2d8cc; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+  .metro-showcase__dots { display: flex; align-items: center; gap: .38rem; }
+  .metro-showcase__dots button { width: .46rem; height: .46rem; padding: 0; border: 0; border-radius: 999px; background: #514a4055; cursor: pointer; }
+  .metro-showcase__dots button.is-active { width: 1.1rem; background: var(--copper-deep); }
 }
 @media (prefers-reduced-motion: reduce) {
   .metro-showcase__track { animation: none !important; }

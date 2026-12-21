@@ -4,7 +4,7 @@ import Image from "next/image";
 import FireplaceOffer from "@/components/FireplaceOffer";
 import { bookingOptions } from "@/lib/bookingOptions";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryItem } from "@/lib/catalog";
 
 const showcaseFilm = "https://timelesscontracting.com/wp-content/uploads/2026/03/InShot_20260228_205837736-1.mp4";
@@ -12,10 +12,13 @@ type IntroModel = Pick<GalleryItem, "slug" | "title" | "label" | "image">;
 
 export default function HomeIntro({ models }: { models: IntroModel[] }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const showcaseRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [videoError, setVideoError] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [showcasePage, setShowcasePage] = useState(0);
+  const showcasePages = Math.max(1, Math.ceil(models.length / 2));
 
   useEffect(() => {
     const video = videoRef.current;
@@ -25,6 +28,25 @@ export default function HomeIntro({ models }: { models: IntroModel[] }) {
       // Browsers can delay autoplay until the media has loaded; the visible control remains available.
     });
   }, []);
+
+  const goToShowcasePage = useCallback((page: number) => {
+    const nextPage = (page + showcasePages) % showcasePages;
+    setShowcasePage(nextPage);
+    showcaseRef.current?.scrollTo({
+      left: showcaseRef.current.clientWidth * nextPage,
+      behavior: "smooth",
+    });
+  }, [showcasePages]);
+
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      if (window.matchMedia("(max-width: 640px)").matches) {
+        goToShowcasePage(showcasePage + 1);
+      }
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [goToShowcasePage, paused, showcasePage]);
 
   return (
     <>
@@ -90,7 +112,7 @@ export default function HomeIntro({ models }: { models: IntroModel[] }) {
       </section>
       <section className="metro-showcase" aria-labelledby="showcase-heading">
         <div className="metro-showcase__heading"><div><p className="fine-label">Find your style</p><h2 id="showcase-heading">Find your starting point.</h2></div><div className="metro-showcase__tools"><span>Hover to pause · Tap a model to explore</span><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Resume showcase" : "Pause showcase"}</button></div></div>
-        <div className="metro-showcase__viewport" data-paused={paused} role="region" aria-label="Media wall models" tabIndex={0}>
+        <div ref={showcaseRef} className="metro-showcase__viewport" data-paused={paused} role="region" aria-label="Media wall models" tabIndex={0}>
           <div className="metro-showcase__track">
             {[false, true].map(duplicate => <div className="metro-showcase__group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
               {models.map(model => <Link className="metro-showcase__card" key={model.slug} href={`/featured/${model.slug}`} tabIndex={duplicate ? -1 : undefined}>
@@ -99,6 +121,13 @@ export default function HomeIntro({ models }: { models: IntroModel[] }) {
               </Link>)}
             </div>)}
           </div>
+        </div>
+        <div className="metro-showcase__mobile-controls" aria-label="Showcase controls">
+          <button type="button" className="metro-showcase__arrow" onClick={() => goToShowcasePage(showcasePage - 1)} aria-label="Previous showcase images">←</button>
+          <div className="metro-showcase__dots" aria-label="Showcase pages">
+            {Array.from({ length: showcasePages }, (_, index) => <button key={index} type="button" className={index === showcasePage ? "is-active" : ""} onClick={() => goToShowcasePage(index)} aria-label={`Showcase page ${index + 1}`} aria-current={index === showcasePage ? "true" : undefined} />)}
+          </div>
+          <button type="button" className="metro-showcase__arrow" onClick={() => goToShowcasePage(showcasePage + 1)} aria-label="Next showcase images">→</button>
         </div>
       </section>
       <div className="metro-intro__enter"><Link href="/home" className="stone-button">Explore designs & options <span aria-hidden="true">↗</span></Link></div>
