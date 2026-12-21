@@ -82,19 +82,15 @@ export function SiteShell({ children }: ExperienceProps) {
     <>
       <header className="site-header">
         <Link href="/home" className="brand-lockup" aria-label="Modern Media Walls home">
-          <span className="brand-mark">
+          <span className="brand-mark brand-mark--full">
             <Image
-              src="/modern-media-walls.svg"
-              alt=""
-              width={84}
-              height={56}
+              src="/modern-media-walls-logo.png"
+              alt="Modern Media Walls"
+              width={1774}
+              height={887}
               style={{ width: "100%", height: "auto", objectFit: "contain" }}
               priority
             />
-          </span>
-          <span>
-            <strong>Modern</strong>
-            <small>Media Walls</small>
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -452,7 +448,7 @@ export function EstimateModal({
             x
           </button>
           <div className="monogram-watermark">
-            <Image src="/modern-media-walls.svg" alt="" fill sizes="220px" />
+            <Image src="/modern-media-walls-logo.png" alt="" fill sizes="220px" />
           </div>
           <p className="fine-label">Your starting point</p>
           <h2>{activeItem.title}</h2>
@@ -616,7 +612,7 @@ export function ContractorModal({
             x
           </button>
           <div className="monogram-watermark">
-            <Image src="/modern-media-walls.svg" alt="" fill sizes="220px" />
+            <Image src="/modern-media-walls-logo.png" alt="" fill sizes="220px" />
           </div>
           <p className="fine-label">{contractorProgram.eyebrow}</p>
           <h2>{contractorProgram.heading}</h2>
@@ -900,7 +896,7 @@ export function ContactModal({
         <section className={`modal-slab contact-summary ${isOpen ? "stone-left-in" : "stone-left-out"}`}>
           <button type="button" className="close-button close-button--first-panel" onClick={onClose} aria-label="Close contact panel">x</button>
           <div className="monogram-watermark">
-            <Image src="/modern-media-walls.svg" alt="" fill sizes="220px" />
+            <Image src="/modern-media-walls-logo.png" alt="" fill sizes="220px" />
           </div>
           <p className="fine-label">Direct contact</p>
           <h2>Let’s make the room work.</h2>
@@ -976,7 +972,7 @@ function Footer({ footerRef, onEstimate, onContact }: { footerRef: React.RefObje
         <div className="site-footer__identity">
           <button type="button" className="footer-crest" onClick={scrollHome} aria-label="Scroll to top">
             <span className="footer-crest__arrow" aria-hidden="true" />
-            <Image src="/modern-media-walls.svg" alt="" width={72} height={48} />
+            <Image src="/modern-media-walls-logo.png" alt="" width={1774} height={887} />
           </button>
         </div>
         <div className="site-footer__contact">
@@ -996,6 +992,10 @@ function Footer({ footerRef, onEstimate, onContact }: { footerRef: React.RefObje
           </div>
           <div className="footer-secondary-row">
             <nav className="footer-links" aria-label="Footer links">
+            <Link href="/" className="footer-link footer-entry-link" aria-label="Return to the entry experience">
+              <span aria-hidden="true">↺</span>
+              Entry
+            </Link>
             <button type="button" className="footer-link" onClick={scrollHome}>
               <FooterIcon kind="home" />
               Home

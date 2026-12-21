@@ -144,11 +144,24 @@ button {
     box-shadow 220ms ease;
 }
 
+.brand-mark--full {
+  width: 8rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .brand-lockup:hover .brand-mark {
   transform: translateY(-1px);
   box-shadow:
     inset 0 0 22px rgba(217, 122, 43, 0.26),
     var(--flame-glow);
+}
+
+.brand-lockup:hover .brand-mark--full {
+  box-shadow: none;
 }
 
 .brand-lockup strong,
@@ -2095,7 +2108,8 @@ textarea {
 
 .site-footer__identity { display: flex; align-items: center; gap: .8rem; min-width: 0; }
 .site-footer__identity .footer-crest { flex: 0 0 auto; }
-.site-footer__identity .footer-crest img { width: 4.5rem; height: auto; }
+.site-footer__identity .footer-crest { width: 8rem; }
+.site-footer__identity .footer-crest img { width: 100%; height: auto; }
 .site-footer__title { color: var(--limestone) !important; font-weight: 800; }
 .site-footer__contact { display: grid; gap: .2rem; justify-items: start; margin: 0; font-size: .78rem; }
 .site-footer__contact a { color: inherit; }
@@ -2396,6 +2410,11 @@ textarea {
     height: 2.4rem;
   }
 
+  .brand-mark--full {
+    width: 6.25rem;
+    height: 2.4rem;
+  }
+
   .stone-button--small {
     min-height: 2.4rem;
     padding: 0.58rem 0.72rem;
@@ -2539,8 +2558,9 @@ textarea {
 .metro-intro__copy { max-width: 28rem; justify-self: end; }
 .metro-intro__copy p { color: #514a40; line-height: 1.75; margin: 0 0 1.5rem; }
 .metro-intro__film { position: relative; height: clamp(24rem, 47vw, 42rem); border-radius: 8px; overflow: hidden; background: var(--stone-900); box-shadow: var(--shadow-close); }
-.metro-intro__film video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.metro-intro__film > img { object-fit: cover; }
+.metro-intro__film video { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.metro-intro__film > img { z-index: 0; object-fit: cover; }
+.metro-intro__film[data-video-error="true"] video { display: none; }
 .site-footer__contact { display: grid; gap: .2rem; margin: 0; font-size: .78rem; }
 .site-footer__contact a { color: inherit; }
 .site-footer__phone { font-size: 1.08rem; font-weight: 800; letter-spacing: .02em; }
