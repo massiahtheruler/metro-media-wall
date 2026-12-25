@@ -11,10 +11,10 @@ export default function Home() {
         <div className="hero__spotlight" />
         <div className="hero__copy">
           <Image
-            src="/modern-media-walls-final.png"
+            src="/modern-media-walls-lockup.png"
             alt=""
             width={98}
-            height={65}
+            height={72}
             className="hero__mark"
             style={{ width: "100%", height: "auto" }}
             priority
@@ -191,10 +191,10 @@ export default function Home() {
 
       <RevealSection className="section-shell final-cta" delay={180}>
         <Image
-          src="/modern-media-walls-final.png"
+          src="/modern-media-walls-lockup.png"
           alt=""
           width={180}
-          height={101}
+          height={132}
           style={{ width: "11.25rem", height: "auto" }}
         />
         <h2>Let’s plan your media wall.</h2>

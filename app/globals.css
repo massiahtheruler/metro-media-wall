@@ -145,8 +145,8 @@ button {
 }
 
 .brand-mark--full {
-  width: 8rem;
-  height: 3rem;
+  width: 10rem;
+  height: 3.5rem;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -2108,7 +2108,7 @@ textarea {
 
 .site-footer__identity { display: flex; align-items: center; gap: .8rem; min-width: 0; }
 .site-footer__identity .footer-crest { flex: 0 0 auto; }
-.site-footer__identity .footer-crest { width: 8rem; }
+.site-footer__identity .footer-crest { width: 10rem; }
 .site-footer__identity .footer-crest img { width: 100%; height: auto; }
 .site-footer__title { color: var(--limestone) !important; font-weight: 800; }
 .site-footer__contact { display: grid; gap: .2rem; justify-items: start; margin: 0; font-size: .78rem; }
@@ -2411,8 +2411,8 @@ textarea {
   }
 
   .brand-mark--full {
-    width: 6.25rem;
-    height: 2.4rem;
+    width: 7.5rem;
+    height: 2.8rem;
   }
 
   .stone-button--small {
