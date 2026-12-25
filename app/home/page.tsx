@@ -11,7 +11,7 @@ export default function Home() {
         <div className="hero__spotlight" />
         <div className="hero__copy">
           <Image
-            src="/modern-media-walls-logo.png"
+            src="/modern-media-walls-final.png"
             alt=""
             width={98}
             height={65}
@@ -191,7 +191,7 @@ export default function Home() {
 
       <RevealSection className="section-shell final-cta" delay={180}>
         <Image
-          src="/modern-media-walls-logo.png"
+          src="/modern-media-walls-final.png"
           alt=""
           width={180}
           height={101}

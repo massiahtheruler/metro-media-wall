@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "Modern Media Walls | Custom Media Walls & Built-Ins",
   description:
     "Explore custom media walls, electric fireplaces, and built-ins. Compare models, plan your estimate, or book a consultation with Modern Media Walls.",
+  icons: {
+    icon: "/modern-media-walls-icon.png",
+  },
 };
 
 export default function RootLayout({

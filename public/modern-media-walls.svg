@@ -1,13 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
   <title id="title">Modern Media Walls</title>
-  <desc id="desc">Modern Media Walls logo</desc>
-  <rect width="720" height="220" fill="none"/>
-  <g fill="none" stroke="#b98a45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 70 70 28l42 42 42-42 42 42"/>
-    <path d="M28 70v62M196 70v62M70 112v20M154 112v20"/>
+  <desc id="desc">Modern Media Walls logo based on the Metro Media Walls brand mark</desc>
+  <defs>
+    <clipPath id="top-lockup"><rect x="0" y="0" width="1536" height="570"/></clipPath>
+    <clipPath id="bottom-lockup"><rect x="0" y="718" width="1536" height="306"/></clipPath>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0bd"/>
+      <stop offset=".18" stop-color="#d4a85d"/>
+      <stop offset=".52" stop-color="#f0d08b"/>
+      <stop offset=".78" stop-color="#a87536"/>
+      <stop offset="1" stop-color="#5e3c1d"/>
+    </linearGradient>
+    <pattern id="brushed-gold" width="12" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 1.5h12M0 4.5h12" stroke="#fff7d7" stroke-opacity=".2" stroke-width="1"/>
+    </pattern>
+    <filter id="word-shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#090807" flood-opacity=".7"/>
+    </filter>
+    <mask id="word-mask">
+      <text x="768" y="700" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="158" font-weight="600" letter-spacing="12">MODERN</text>
+    </mask>
+  </defs>
+
+  <!-- Preserve the Metro mark and lower lockup exactly; remove only the original word. -->
+  <image href="/metro/logo-transparent.png" width="1536" height="1024" clip-path="url(#top-lockup)"/>
+  <image href="/metro/logo-transparent.png" width="1536" height="1024" clip-path="url(#bottom-lockup)"/>
+
+  <g filter="url(#word-shadow)">
+    <text x="768" y="700" text-anchor="middle" fill="url(#gold)" stroke="#3d2614" stroke-width="7" paint-order="stroke" font-family="Georgia, 'Times New Roman', serif" font-size="158" font-weight="600" letter-spacing="12">MODERN</text>
+    <rect x="0" y="540" width="1536" height="180" fill="url(#brushed-gold)" mask="url(#word-mask)"/>
   </g>
-  <text x="238" y="92" fill="#b98a45" font-family="Georgia, serif" font-size="54" letter-spacing="5">MODERN</text>
-  <text x="241" y="146" fill="#514a40" font-family="Arial, sans-serif" font-size="28" letter-spacing="8">MEDIA WALLS</text>
-  <path d="M242 169h330" stroke="#b98a45" stroke-width="3"/>
-  <text x="242" y="198" fill="#8b6a3d" font-family="Arial, sans-serif" font-size="12" letter-spacing="4">CUSTOM WALLS. TIMELESS IMPACT.</text>
 </svg>
